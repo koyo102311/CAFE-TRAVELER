@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="ko"> <!-- 문서의 기본 언어를 한국어로 설정 -->
+
+<head>
+    <meta charset="UTF-8"> <!-- 한글이 깨지지 않도록 문자 인코딩 설정 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- 모바일 화면 너비에 맞춰 표시 -->
+
+    <meta name="author" content="Garam">
+    <meta name="description" content="카페를 여행하고, 공간과 커피의 이야기를 기록하는 카페여행자">
+
+    <title>CAFE TRAVELER | 카페여행자</title> <!-- 브라우저 탭에 표시되는 제목 -->
+
+    <!-- 파비콘 -->
+    <link rel="shortcut icon" href="./img/favicon.png" type="image/png">
+
+    <!-- CSS 연결 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.css">
+    <link rel="stylesheet" href="./css/reset.css">
+    <link rel="stylesheet" href="./css/font.css">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+
+<body>
+
+    <!-- HEADER -->
+    <header id="header"> <!-- 사이트 상단 영역 -->
+        <div class="top_banner">
+            <p>WELCOME TO CAFE TRAVELER</p>
+        </div>
+        <div class="header_inner">
+
+            <h1 class="logo">
+                <a href="#">
+                    <img src="./img/logo_cafe_traveler_2.png" alt="카페여행자 로고">
+                </a>
+            </h1>
+
+
+            <nav class="nav"> <!-- 메인 내비게이션 영역 -->
+                <ul class="gnb"> <!-- 메인 메뉴 목록 -->
+
+                    <li>
+                        <a href="#story">감성카페</a>
+                        <ul class="lnb">
+                            <li><a href="#">이달의 추천</a></li>
+                            <li><a href="#">인기 카페</a></li>
+                            <li><a href="#">신규 카페</a></li>
+                        </ul>
+                    </li>
+
+                    <li>
+                        <a href="#map">추천카페</a>
+                        <ul class="lnb">
+                            <li><a href="#">서울 카페</a></li>
+                            <li><a href="#">지역별 카페</a></li>
+                            <li><a href="#">테마별 카페</a></li>
+                        </ul>
+                    </li>
+
+                    <li>
+                        <a href="#gallery">구별카페</a>
+                        <ul class="lnb">
+                            <li><a href="#">강동구</a></li>
+                            <li><a href="#">강서구</a></li>
+                            <li><a href="#">강남구</a></li>
+                            <li><a href="#">강북구</a></li>
+                        </ul>
+                    </li>
+
+                    <li>
+                        <a href="#picks">카페제보</a>
+                        <ul class="lnb">
+                            <li><a href="#">커피</a></li>
+                            <li><a href="#">논커피</a></li>
+                            <li><a href="#">디저트</a></li>
+                        </ul>
+                    </li>
+
+                    <li>
+                        <a href="#footer">여긴어디</a>
+                        <ul class="lnb">
+                            <li><a href="#">뭐하는곳</a></li>
+                            <li><a href="#">어떻게써</a></li>
+                            <li><a href="#">나도참여</a></li>
+                        </ul>
+                    </li>
+
+                </ul>
+            </nav>
+
+
+            <div class="sns">
+                <a><img src="./img/sns_b_1.png" alt="1"></a>
+                <a><img src="./img/sns_b_2.png" alt="2"></a>
+                <a><img src="./img/sns_b_3.png" alt="3"></a>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- MAIN -->
+    <main id="main"> <!-- 사이트의 주요 콘텐츠 영역 -->
+
+        <!-- 배경 장식 -->
+        <div class="header_deco">
+            <img src="./img/ezgif_gif_maker.gif" alt="발자국">
+        </div>
+
+        <!-- SECTION 01 : MAIN STORY -->
+        <section class="story" id="story"> <!-- 첫 번째 소개 섹션: 메뉴 링크 #story와 연결 -->
+
+            <div class="story_inner">
+
+                <div class="story_left">
+                    <figure class="story_img01">
+                        <img src="./img/mp_3.png" alt="감성적인 카페 소품">
+                    </figure>
+
+                    <figure class="story_img02">
+                        <img src="./img/mp_2.png" alt="카페 내부와 인테리어">
+                    </figure>
+                </div>
+
+                <div class="story_right">
+
+                    <figure class="story_img03">
+                        <img src="./img/mp_1.png" alt="개성 있는 카페 공간">
+                    </figure>
+
+                    <div class="story_text">
+                        <h2>Every Café Has a Story.</h2>
+                        <p>Let's Find Yours.</p>
+                        <span>
+                            Discover beautiful cafés, unique spaces and special moments.
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECTION 02 : CAFE MAP -->
+        <section class="map_section" id="map"> <!-- 두 번째 카페 지도 섹션 -->
+
+            <div class="map_inner">
+
+                <div class="map_visual">
+
+                    <figure class="map_img">
+                        <img src="./img/map.png" alt="map">
+                    </figure>
+
+                    <figure class="map_photo photo01">
+                        <img src="./img/img_53.png" alt="img">
+                    </figure>
+
+                    <figure class="map_photo photo02">
+                        <img src="./img/img_49.png" alt="img">
+                    </figure>
+
+                    <figure class="map_photo photo03">
+                        <img src="./img/img_40.png" alt="img">
+                    </figure>
+
+                    <figure class="map_photo photo04">
+                        <img src="./img/img_46.png" alt="img">
+                    </figure>
+
+                    <figure class="map_photo photo05">
+                        <img src="./img/img_48.png" alt="img">
+                    </figure>
+
+                    <figure class="map_photo photo06">
+                        <img src="./img/img_51.png" alt="img">
+                    </figure>
+
+                </div>
+
+                <div class="map_text">
+                    <h2>SEOUL CAFE GUIDE · 2026</h2>
+                    <p>A Café Journey Just For You.</p>
+                    <span>Find your own special café and enjoy the journey.</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECTION 03 : CAFE STORY -->
+        <section class="cafe_story"> <!-- 세 번째 카페 스토리 섹션 -->
+
+            <div class="cafe_story_inner">
+
+                <figure class="cafe_main">
+                    <img src="./img/mp_4.png" alt="창가에서 즐기는 카페">
+                </figure>
+
+                <figure class="cafe_sub01">
+                    <img src="./img/mp_5.png" alt="카페 디저트">
+                </figure>
+
+                <figure class="cafe_sub02">
+                    <img src="./img/mp_6.png" alt="자연과 어우러진 카페">
+                </figure>
+
+                <div class="cafe_story_text">
+                    <h2>Every Café Has a Story.</h2>
+                    <p>Let's Find Yours.</p>
+                    <span>
+                        Discover beautiful cafés, unique spaces and special moments.
+                    </span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECTION 04 : CAFE GALLERY -->
+        <section class="gallery" id="gallery"> <!-- 네 번째 이미지 슬라이드 섹션 -->
+
+            <div class="gallery_inner">
+
+                <!-- Swiper -->
+                <div class="swiper gallerySwiper"> <!-- Swiper가 슬라이드 기능을 적용할 영역 -->
+
+                    <div class="swiper-wrapper"> <!-- 슬라이드들을 감싸는 필수 컨테이너 -->
+
+                        <div class="swiper-slide">
+                            <img src="./img/img_38.png" alt="카페 갤러리 38">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="./img/img_39.png" alt="카페 갤러리 39">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="./img/img_40.png" alt="카페 갤러리 40">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="./img/img_41.png" alt="카페 갤러리 41">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="./img/img_42.png" alt="카페 갤러리 42">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="./img/img_43.png" alt="카페 갤러리 43">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="./img/img_44.png" alt="카페 갤러리 44">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="./img/img_45.png" alt="카페 갤러리 45">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="./img/img_46.png" alt="카페 갤러리 46">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="./img/img_47.png" alt="카페 갤러리 47">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="./img/img_48.png" alt="카페 갤러리 48">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="./img/img_49.png" alt="카페 갤러리 49">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="./img/img_50.png" alt="카페 갤러리 50">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="./img/img_51.png" alt="카페 갤러리 51">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="./img/img_52.png" alt="카페 갤러리 52">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="./img/img_53.png" alt="카페 갤러리 53">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="./img/img_54.png" alt="카페 갤러리 54">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="./img/img_55.png" alt="카페 갤러리 55">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="./img/img_56.png" alt="카페 갤러리 56">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="./img/img_57.png" alt="카페 갤러리 57">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="./img/img_58.png" alt="카페 갤러리 58">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="./img/img_59.png" alt="카페 갤러리 59">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="./img/img_60.png" alt="카페 갤러리 60">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="./img/img_61.png" alt="카페 갤러리 61">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="./img/img_62.png" alt="카페 갤러리 62">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="./img/img_63.png" alt="카페 갤러리 63">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="./img/img_64.png" alt="카페 갤러리 64">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="./img/img_30.png" alt="카페 갤러리 30">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="./img/img_31.png" alt="카페 갤러리 31">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="./img/img_32.png" alt="카페 갤러리 32">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="./img/img_33.png" alt="카페 갤러리 33">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="./img/img_34.png" alt="카페 갤러리 34">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="./img/img_35.png" alt="카페 갤러리 35">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="./img/img_36.png" alt="카페 갤러리 36">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="./img/img_37.png" alt="카페 갤러리 37">
+                        </div>
+
+                    </div>
+
+                    <div class="swiper-pagination"></div> <!-- 슬라이드 페이지 표시 버튼 -->
+
+                </div>
+
+                <!-- 갤러리 타이틀 -->
+                <div class="section_title">
+                    <h2>CAFÉ GALLERY</h2>
+                    <p>Little Details, Beautiful Moments.</p>
+                    <span>
+                        Explore charming cafés, lovely objects and unforgettable spaces.
+                    </span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SECTION 05 : CAFE PICKS -->
+        <section class="picks" id="picks"> <!-- 다섯 번째 음료 추천 섹션 -->
+      
+            <!-- 발자취 GIF -->
+            <div class="gallery_footprint">
+                <img src="./img/ezgif_gif_maker.gif" alt="발자취">
+            </div>
+
+            <div class="picks_inner">
+
+                <div class="picks_title">
+                    <h2>CAFE PICKS</h2>
+                    <p>Your Next Favorite Café Awaits.</p>
+                    <span>
+                        Discover signature drinks, lovely desserts and special moments.
+                    </span><br>
+
+                    <!-- 화살표 추가 -->
+                    <a href="#picks" class="pick_click">
+                        <span>→</span> VIEW MORE
+                    </a>
+                </div>
+
+                <div class="picks_list">
+
+                    <article class="pick_item">
+                        <figure><img src="./img/c_1.png" alt="아이스 아메리카노"></figure>
+                        <h3>Iced Americano</h3>
+                    </article>
+
+                    <article class="pick_item">
+                        <figure><img src="./img/c_2.png" alt="카페라떼"></figure>
+                        <h3>Café Latte</h3>
+                    </article>
+
+                    <article class="pick_item">
+                        <figure><img src="./img/c_3.png" alt="말차라떼"></figure>
+                        <h3>Matcha Latte</h3>
+                    </article>
+
+                    <article class="pick_item">
+                        <figure><img src="./img/c_4.png" alt="핑크 자몽 에이드"></figure>
+                        <h3>Pink Grapefruit Ade</h3>
+                    </article>
+
+                    <article class="pick_item">
+                        <figure><img src="./img/c_5.png" alt="초코 모카"></figure>
+                        <h3>Choco Mocha</h3>
+                    </article>
+
+                    <article class="pick_item">
+                        <figure><img src="./img/c_6.png" alt="오렌지 주스"></figure>
+                        <h3>Orange Juice</h3>
+                    </article>
+
+                    <article class="pick_item">
+                        <figure><img src="./img/c_7.png" alt="초콜릿 음료"></figure>
+                        <h3>Chocolate</h3>
+                    </article>
+
+                    <article class="pick_item">
+                        <figure><img src="./img/c_8.png" alt="딸기 라떼"></figure>
+                        <h3>Strawberry Latte</h3>
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- DRINK POPUP -->
+        <div class="drink_popup"> <!-- 음료 클릭 시 나타나는 팝업 -->
+            <div class="popup_inner">
+                <button class="popup_close" type="button">×</button>
+
+                <figure class="popup_img">
+                    <img src="" alt="">
+                </figure>
+
+                <div class="popup_text">
+                    <span>CAFE TRAVELER MENU</span>
+                    <h2></h2>
+                    <p></p>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- SECTION 06 : BOTTOM GALLERY -->
+        <section class="bottom_gallery"> <!-- 여섯 번째 카페 상세 정보 섹션 -->
+
+            <div class="bottom_inner">
+
+                <figure>
+                    <img src="./img/cafe_1.png" alt="유럽풍 카페">
+                </figure>
+
+                <figure>
+                    <img src="./img/cafe_2.png" alt="디저트 카페">
+                </figure>
+
+                <figure>
+                    <img src="./img/cafe_3.png" alt="자연 풍경이 보이는 카페">
+                </figure>
+
+            </div>
+
+            <!-- 카페 상세 정보 -->
+            <div class="bottom_detail">
+                <figure class="detail_img">
+                    <img src="" alt="">
+                </figure>
+
+                <div class="detail_text">
+                    <span>CAFE TRAVELER · SEOUL</span>
+                    <h2></h2>
+                    <p class="detail_desc"></p>
+
+                    <ul>
+                        <li><strong>ADDRESS</strong><span class="detail_address"></span></li>
+                        <li><strong>CONTACT</strong><span class="detail_phone"></span></li>
+                    </ul>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer id="footer"> <!-- 사이트 하단 정보 영역 -->
+
+        <div class="footer_inner">
+
+            <div class="footer_logo">
+                <img src="./img/logo_cafe_traveler.png" alt="카페여행자 로고">
+
+                <h2>CAFE TRAVELER</h2>
+                <p>
+                    <strong class="footer_slogan">당신의 취향을 따라 떠나는 카페 여행</strong><br>
+                    <br>
+                    곳곳의 숨겨진 카페와 특별한 공간을 소개합니다.<br>
+                    일상 속 작은 여유와 새로운 취향을 발견해 보세요.
+                </p>
+            </div>
+
+            <div class="footer_menu">
+                <h3>카페여행자 소개</h3>
+                <ul>
+                    <li><a href="#">이용 가이드</a></li>
+                    <li><a href="#">카페 등록 및 제휴 문의</a></li>
+                    <li><a href="#">고객 문의</a></li>
+                </ul>
+            </div>
+
+            <div class="footer_menu">
+                <h3>이용약관</h3>
+                <ul>
+                    <li><a href="#">카페 등록 및 제휴 문의</a></li>
+                    <li><a href="#">고객 문의</a></li>
+                </ul>
+            </div>
+
+            <div class="footer_contact">
+                <h3>CONTACT</h3>
+                <p>E-mail : hello@cafetraveler.example</p><br>
+                <h3>운영 정보</h3>
+                <p>서비스명 : 카페여행자 (CAFE TRAVELER)</p>
+                <p>운영 주체 : 카페여행자</p>
+                <p>서비스 분야 : 서울 카페 큐레이션 및 정보 제공</p>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            <p>본 사이트에 게시된 사진 및 콘텐츠의 저작권은 각 권리자에게 있으며, 무단 복제 및 상업적 이용을 금합니다.</p>
+            <p>© 2026 CAFE TRAVELER. ALL RIGHTS RESERVED.</p>
+        </div>
+
+    </footer>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script> <!-- 클릭 이벤트와 요소 선택을 쉽게 해주는 jQuery -->
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.js"></script> <!-- 이미지 슬라이드 라이브러리 -->
+
+    <script>
+        $(function () { // HTML 문서가 준비되면 내부 기능 실행
+
+            /* ==== SECTION 04 : CAFE GALLERY ==== */
+            const gallerySwiper = new Swiper(".gallerySwiper", { // .gallerySwiper 요소에 슬라이드 기능 적용
+
+                effect: "coverflow", // 가운데 이미지는 크고 양옆은 기울어지는 효과
+                grabCursor: true, // 마우스를 올리면 잡는 손 모양 표시
+                centeredSlides: true, // 활성 슬라이드를 가운데 배치
+                slidesPerView: "auto", // CSS에 지정된 슬라이드 너비 사용
+                slidesPerGroup: 1, // 한 번에 한 장씩 이동
+                spaceBetween: 45, // 슬라이드 사이 간격(px)
+
+                loop: true, // 마지막 슬라이드 다음에 첫 슬라이드 연결
+
+                speed: 800, // 슬라이드 이동 애니메이션 시간(ms)
+
+                // 자동 슬라이드
+                autoplay: {
+                    delay: 2500, // 자동으로 다음 슬라이드로 넘어가는 대기 시간(ms)
+                    disableOnInteraction: false, // 사용자가 조작해도 자동 재생 유지
+                    pauseOnMouseEnter: true, // 마우스를 올리면 자동 재생 일시 정지
+                },
+
+                coverflowEffect: {
+                    rotate: 50, // 양옆 슬라이드의 회전 각도
+                    stretch: 0, // 슬라이드 사이 추가 간격
+                    depth: 100, // 가운데와 양옆 슬라이드의 입체 깊이
+                    modifier: 1, // coverflow 효과 전체 강도
+                    slideShadows: true, // 슬라이드에 그림자 표시
+                },
+
+                pagination: {
+                    el: ".gallerySwiper .swiper-pagination", // 페이지 표시를 넣을 요소 지정
+                    clickable: true, // 페이지 표시 버튼을 클릭해 이동 가능
+                },
+
+            });
+
+
+            /* ==== SECTION 05 : DRINK POPUP ==== */
+
+            // 음료별 설명
+            const drinkInfo = [ // 음료 카드 순서에 맞춘 설명 목록
+                "깊고 깔끔한 풍미와 산뜻한 여운을 즐길 수 있는 아이스 아메리카노입니다.",
+                "부드러운 우유와 진한 에스프레소가 어우러진 카페라떼입니다.",
+                "은은한 쌉싸름함과 고소한 우유의 조화가 매력적인 말차라떼입니다.",
+                "상큼한 자몽의 풍미와 달콤한 청량감을 담은 핑크 자몽 에이드입니다.",
+                "진한 커피와 달콤한 초콜릿이 어우러진 초코 모카입니다.",
+                "상큼한 오렌지의 맛을 시원하게 즐길 수 있는 음료입니다.",
+                "진한 초콜릿의 달콤함과 부드러운 풍미를 담은 음료입니다.",
+                "달콤한 딸기와 부드러운 우유가 어우러진 딸기라떼입니다."
+            ];
+
+            // 음료 클릭
+            $(".pick_item").click(function () { // 음료 카드를 클릭했을 때 실행
+
+                let index = $(this).index(); // 클릭한 카드가 몇 번째인지 확인(0부터 시작)
+
+                let img = $(this).find("img").attr("src"); // 클릭한 카드 이미지 경로 가져오기
+                let name = $(this).find("h3").text(); // 클릭한 카드의 음료 이름 가져오기
+
+                $(".popup_img img").attr("src", img); // 팝업 이미지 변경
+                $(".popup_img img").attr("alt", name); // 이미지 설명도 음료 이름으로 변경
+                $(".popup_text h2").text(name); // 팝업 제목 변경
+                $(".popup_text p").text(drinkInfo[index]); // 같은 순서의 음료 설명 출력
+
+                $(".drink_popup").addClass("active"); // active 클래스를 붙여 팝업 표시
+            });
+
+            // 음료 팝업 닫기
+            $(".popup_close").click(function () { // 닫기 버튼 클릭 이벤트
+                $(".drink_popup").removeClass("active"); // active 클래스를 제거해 팝업 숨김
+            });
+
+            // 팝업 바깥 영역 클릭
+            $(".drink_popup").click(function (e) { // 팝업 배경을 클릭했을 때 실행
+                if ($(e.target).hasClass("drink_popup")) { // 클릭한 곳이 팝업 바깥 배경인지 확인
+                    $(this).removeClass("active");
+                }
+            });
+
+
+            /* =========================
+               BOTTOM GALLERY : CAFE INFO ==== */
+
+            // 카페 상세 정보
+            const cafeInfo = [ // 카페별 이름·사진·설명·주소·전화번호 데이터
+                {
+                    name: "Maison de Seoul",
+                    img: "./img/cafe_1.png",
+                    desc: "유럽의 작은 골목을 옮겨놓은 듯한 감성적인 공간입니다.<br>따뜻한 햇살과 커피 한 잔의 여유를 즐겨보세요.",
+                    address: "서울특별시 마포구 연남동 123-45",
+                    phone: "02-1234-5678"
+                },
+                {
+                    name: "Dessert Garden",
+                    img: "./img/cafe_2.png",
+                    desc: "다양한 디저트와 달콤한 휴식을 즐길 수 있는 공간입니다.",
+                    address: "서울특별시 마포구 연남동 123-46",
+                    phone: "02-2345-6789"
+                },
+                {
+                    name: "Green Forest",
+                    img: "./img/cafe_3.png",
+                    desc: "자연의 여유와 편안한 분위기를 느낄 수 있는 카페입니다.",
+                    address: "서울특별시 마포구 연남동 123-47",
+                    phone: "02-3456-7890"
+                }
+            ];
+
+            // 카페 상세 정보 출력 함수
+            function showCafe(index) { // 선택한 번호의 카페 정보를 화면에 표시하는 함수
+                let cafe = cafeInfo[index]; // 해당 번호의 카페 데이터 선택
+
+                $(".detail_img img").attr("src", cafe.img);
+                $(".detail_img img").attr("alt", cafe.name);
+
+                $(".detail_text h2").text(cafe.name);
+                $(".detail_desc").html(cafe.desc); // 설명 출력(HTML 줄바꿈 태그도 적용)
+                $(".detail_address").text(cafe.address);
+                $(".detail_phone").text(cafe.phone);
+
+                // 카페별 컬러 변경
+                $(".bottom_detail")
+                    .removeClass("cafe-brown cafe-pink cafe-green") // 이전 카페 색상 클래스 제거
+                    .addClass(["cafe-brown", "cafe-pink", "cafe-green"][index]); // 선택한 카페에 맞는 색상 적용
+
+                $(".bottom_inner figure").removeClass("active"); // 모든 카페 사진의 선택 표시 해제
+                $(".bottom_inner figure").eq(index).addClass("active"); // 선택한 사진에만 active 표시
+
+                $(".bottom_detail").addClass("active");
+            }
+
+            // 카페 사진 클릭 이벤트
+            $(".bottom_inner figure").click(function () { // 아래 카페 사진 클릭 이벤트
+
+                let index = $(this).index(); // 클릭한 카페 사진의 순서 확인(0부터 시작)
+
+                showCafe(index); // 클릭한 사진 번호에 맞는 상세 정보 표시
+
+            });
+
+            // 페이지 최초 실행 : 첫 번째 카페 표시
+            showCafe(0); // 페이지가 열리면 첫 번째 카페 정보부터 표시
+
+            const trail = document.querySelector(".footprint_trail"); // 발자국을 쌓을 HTML 영역 선택
+
+            if (trail) {
+                let lastX = null; // 직전 마우스 X좌표 저장
+                let lastY = null; // 직전 마우스 Y좌표 저장
+                let step = 0; // 발자국 좌우 번갈아 배치하기 위한 순서 번호
+
+                document.addEventListener("mousemove", function (e) { // 마우스가 움직일 때마다 실행
+                    const x = e.clientX; // 화면 기준 마우스 가로 좌표
+                    const y = e.clientY; // 화면 기준 마우스 세로 좌표
+
+                    if (lastX === null) {
+                        lastX = x;
+                        lastY = y;
+                        return;
+                    }
+
+                    const distance = Math.hypot(x - lastX, y - lastY); // 이전 위치와 현재 위치 사이 거리 계산
+
+                    if (distance < 25) return; // 25px보다 적게 움직였으면 발자국 생성을 건너뜀
+
+                    const angle = Math.atan2(y - lastY, x - lastX) * 180 / Math.PI; // 이동 방향을 각도로 변환
+
+                    const foot = document.createElement("span"); // 발자국 모양을 만들 span 요소 생성
+                    foot.className = "footprint"; // CSS의 발자국 디자인 클래스 연결
+
+                    foot.style.left = x + "px"; // 발자국의 가로 위치 지정
+                    foot.style.top = y + "px"; // 발자국의 세로 위치 지정
+                    foot.style.setProperty("--angle", (angle + 90) + "deg"); // 이동 방향에 맞춰 발자국 회전
+                    foot.style.marginLeft = step % 2 === 0 ? "-15px" : "5px"; // 홀짝 순서에 따라 좌우 번갈아 배치
+
+                    trail.appendChild(foot); // 발자국을 화면에 추가
+
+                    setTimeout(() => { // 지정한 시간이 지난 뒤 실행
+                        foot.remove();
+                    }, 1500); // 1.5초 뒤 발자국 삭제
+
+                    lastX = x;
+                    lastY = y;
+                    step++; // 다음 발자국 순서로 변경
+                });
+                }
+
+
+            // =========================
+            // CUSTOM MOUSE CURSOR
+            // =========================
+
+            const cursor = document.querySelector(".cursor"); // 커스텀 마우스 커서 요소 선택
+
+            window.addEventListener("mousemove", function (e) { // 마우스 이동에 맞춰 커서 이동
+                cursor.style.left = (e.clientX - 25) + "px"; // 커서 가로 위치(중앙 보정 25px)
+                cursor.style.top = (e.clientY - 25) + "px"; // 커서 세로 위치(중앙 보정 25px)
+            });
+
+
+        });
+
+
+    </script>
+
+    <!-- 마우스 커서 -->
+    <div class="cursor"></div>
+
+    <!-- 마우스 발자국 효과 -->
+    <div class="footprint_trail"></div>
+
+
+</body>
+
+</html>

@@ -1,0 +1,1597 @@
+@charset "utf-8";
+
+/* =========================
+   01. COMMON : 공통 설정
+========================= */
+
+* {
+    cursor: none !important; /* 모든 요소의 기본 마우스 커서 숨기기 */
+}
+
+:root {
+    --main-color: #B67C52; /* 메인 브라운 컬러 변수 */
+    --point-color: #FF9F56; /* 강조용 오렌지 컬러 변수 */
+    --bg-color: #F8F1E7; /* 전체 배경 컬러 변수 */
+    --sub-color: #A7B88F; /* 보조 그린 컬러 변수 */
+    --text-color: #59483B; /* 기본 글자 컬러 변수 */
+    --white: #ffffff; /* 흰색 컬러 변수 */
+}
+
+body {
+    background-color: var(--bg-color); /* 페이지 전체 배경색 */
+    color: var(--text-color); /* 기본 글자색 */
+    font-family: "Paperozi", sans-serif; /* 기본 글꼴 지정 */
+    font-size: 13px; /* 기본 글자 크기 */
+}
+
+section img {
+    width: 100%; /* 부모 영역 너비에 맞춤 */
+    height: 100%; /* 부모 영역 높이에 맞춤 */
+    object-fit: cover; /* 이미지 비율을 유지하며 영역 채우기 */
+}
+
+h2 {
+    color: var(--main-color); /* 제목 글자색 */
+    font-weight: 600; /* 제목 글자 굵기 */
+}
+
+p,
+span {
+    font-weight: 300; /* 본문과 보조 글자를 얇게 표시 */
+}
+
+
+/* =========================
+   02. HEADER : 상단 영역
+========================= */
+
+#header {
+    width: 100%; /* 화면 전체 너비 */
+    height: 90px; /* 헤더 높이 */
+    background-color: var(--bg-color); /* 헤더 배경색 */
+}
+
+.top_banner {
+    width: 100%; /* 화면 전체 너비 */
+    height: 20px; /* 상단 배너 높이 */
+    background-color: #52341f; /* 배너 배경색 */
+    display: flex; /* 내부 요소를 가로 배치 */
+    justify-content: center; /* 가로 중앙 정렬 */
+    align-items: center; /* 세로 중앙 정렬 */
+}
+
+.top_banner p {
+    color: var(--white); /* 배너 글자색 */
+    font-size: 8px; /* 배너 글자 크기 */
+    font-weight: 300; /* 얇은 글자 굵기 */
+    letter-spacing: 0.5px; /* 글자 사이 간격 */
+}
+
+.header_inner {
+    position: relative; /* 내부 장식 선의 기준 위치 */
+    display: flex; /* 로고, 메뉴, SNS 가로 배치 */
+    align-items: center; /* 세로 중앙 정렬 */
+    justify-content: space-between; /* 요소 사이 여백 분배 */
+    width: 100%; /* 전체 너비 */
+    max-width: 1400px; /* 최대 너비 제한 */
+    height: 100%; /* 부모 높이에 맞춤 */
+    margin: 0 auto; /* 좌우 중앙 정렬 */
+    padding: 0 30px; /* 좌우 안쪽 여백 */
+}
+
+.header_inner::before {
+    content: ""; /* 가상 요소 생성 */
+    position: absolute; /* 부모를 기준으로 위치 지정 */
+    top: 55%; /* 위쪽에서 55% 위치 */
+    left: 225px; /* 왼쪽에서 225px 떨어진 위치 */
+    right: 0; /* 오른쪽 끝까지 확장 */
+    height: 1px; /* 선 두께 */
+    background-color: var(--main-color); /* 선 색상 */
+    opacity: 0.5; /* 선 투명도 */
+    z-index: 0; /* 다른 요소 뒤쪽에 배치 */
+}
+
+.header_inner .logo,
+.header_inner .nav,
+.header_inner .sns {
+    position: relative; /* z-index 적용을 위한 위치 기준 */
+    z-index: 1; /* 장식 선보다 앞쪽에 배치 */
+}
+
+.logo {
+    width: 245px; /* 로고 너비 */
+    height: 80px; /* 로고 높이 */
+}
+
+.logo a {
+    display: block; /* 링크를 블록 영역으로 변경 */
+    width: 100%; /* 부모 너비 전체 사용 */
+    height: 100%; /* 부모 높이 전체 사용 */
+}
+
+.logo img {
+    width: 100%; /* 로고 이미지 너비 채우기 */
+    height: 100%; /* 로고 이미지 높이 채우기 */
+    object-fit: contain; /* 이미지 비율을 유지하며 내부에 맞춤 */
+}
+
+
+/* =========================
+   03. NAVIGATION : 메뉴 영역
+========================= */
+
+.nav {
+    flex: 1; /* 남은 공간을 메뉴 영역이 차지 */
+    margin-left: 80px; /* 왼쪽 여백 */
+    transform: translateY(-10px); /* 메뉴를 위로 10px 이동 */
+}
+
+.gnb {
+    display: flex; /* 메인 메뉴 가로 배치 */
+    justify-content: center; /* 메뉴 가로 중앙 정렬 */
+    align-items: center; /* 메뉴 세로 중앙 정렬 */
+    gap: 40px; /* 메뉴 사이 간격 */
+}
+
+.gnb > li {
+    position: relative; /* 서브 메뉴와 장식의 기준 위치 */
+    text-align: center; /* 메뉴 글자 중앙 정렬 */
+}
+
+.gnb > li > a {
+    display: block; /* 링크 영역을 블록으로 설정 */
+    padding: 15px 0; /* 위아래 클릭 영역 확보 */
+    color: var(--text-color); /* 기본 메뉴 글자색 */
+    font-size: 13px; /* 메뉴 글자 크기 */
+    font-weight: 400; /* 기본 글자 굵기 */
+}
+
+.gnb > li:hover > a {
+    color: var(--point-color); /* 마우스를 올리면 글자색 변경 */
+    font-weight: 600; /* 마우스를 올리면 글자 굵게 */
+}
+
+/* 글자 아래 강조 점 */
+.gnb > li > a::after {
+    content: ""; /* 가상 요소 생성 */
+    position: absolute; /* 부모 메뉴를 기준으로 위치 지정 */
+    left: 50%; /* 메뉴의 가로 중앙 */
+    bottom: 5px; /* 메뉴 아래쪽에서 5px */
+    transform: translateX(-50%); /* 점 자체를 중앙으로 이동 */
+    width: 5px; /* 점 너비 */
+    height: 5px; /* 점 높이 */
+    border-radius: 50%; /* 원형으로 만들기 */
+    background-color: var(--point-color); /* 점 색상 */
+    box-shadow: 0 0 0 2px rgba(255, 159, 86, 0.4); /* 점 바깥쪽 반투명 테두리 */
+    opacity: 0; /* 기본 상태에서는 숨김 */
+    transition: opacity 0.8s ease; /* 투명도 변화에 부드러운 효과 */
+}
+
+.gnb > li:hover > a::after {
+    opacity: 1; /* 마우스를 올리면 점 표시 */
+}
+
+.lnb {
+    display: none; /* 기본 상태에서는 서브 메뉴 숨김 */
+    position: absolute; /* 메인 메뉴를 기준으로 위치 지정 */
+    top: 70%; /* 메인 메뉴 아래쪽에 배치 */
+    left: 50%; /* 부모 메뉴의 가로 중앙 */
+    transform: translateX(-50%); /* 서브 메뉴 자체를 중앙 정렬 */
+    width: max-content; /* 내용에 맞춰 너비 자동 설정 */
+    padding: 5px 15px; /* 서브 메뉴 안쪽 여백 */
+    text-align: center; /* 글자 중앙 정렬 */
+    z-index: 100; /* 다른 요소보다 앞쪽에 표시 */
+    flex-direction: row; /* 서브 메뉴 가로 배치 */
+    gap: 20px; /* 서브 메뉴 사이 간격 */
+}
+
+.gnb > li:hover .lnb {
+    display: flex; /* 메인 메뉴에 마우스를 올리면 서브 메뉴 표시 */
+}
+
+.lnb li a {
+    display: block; /* 링크 영역을 블록으로 설정 */
+    padding: 8px 5px; /* 링크 클릭 영역 확보 */
+    color: var(--main-color); /* 서브 메뉴 글자색 */
+    font-size: 11px; /* 서브 메뉴 글자 크기 */
+    font-weight: 300; /* 얇은 글자 굵기 */
+    transition: 0.3s; /* 색상 등 변화에 부드러운 효과 */
+}
+
+.lnb li a:hover {
+    color: var(--point-color); /* 마우스를 올리면 글자색 변경 */
+}
+
+.sns {
+    position: relative; /* 위치 조정을 위한 기준 설정 */
+    top: -10px; /* 위로 10px 이동 */
+    display: flex; /* SNS 아이콘 가로 배치 */
+    gap: 5px; /* 아이콘 사이 간격 */
+}
+
+.sns a {
+    width: 25px; /* SNS 아이콘 너비 */
+    opacity: 50%; /* 아이콘 투명도 50% */
+}
+
+
+/* =========================
+   04. MAIN BACKGROUND DECORATION
+   메인 배경 장식
+========================= */
+
+#main {
+    position: relative; /* 배경 장식의 위치 기준 */
+    overflow: hidden; /* 영역을 벗어난 요소 숨김 */
+    isolation: isolate; /* 내부 z-index 층을 독립적으로 관리 */
+}
+
+.main_inner {
+    position: relative; /* 내부 콘텐츠 위치 기준 */
+    z-index: 1; /* 배경 장식보다 앞쪽에 배치 */
+}
+
+.header_deco {
+    position: absolute; /* 메인 영역을 기준으로 배치 */
+    top: 0; /* 위쪽에 붙임 */
+    left: 0; /* 왼쪽에 붙임 */
+    width: 100%; /* 메인 전체 너비 */
+    height: 100%; /* 메인 전체 높이 */
+    z-index: 0; /* 콘텐츠 뒤쪽에 배치 */
+    pointer-events: none; /* 마우스 클릭이나 선택 방해 방지 */
+}
+
+.header_deco img {
+    display: block; /* 이미지 아래 불필요한 여백 제거 */
+    width: 80%; /* 부모 너비의 80% */
+    height: 80%; /* 부모 높이의 80% */
+    object-fit: contain; /* 이미지 비율 유지 */
+    object-position: left top; /* 이미지 왼쪽 위 기준 정렬 */
+}
+
+
+/* =========================
+   05. SECTION 01 : MAIN STORY
+   메인 스토리 영역
+========================= */
+
+.story {
+    padding: 80px 20px 300px; /* 위 80px, 좌우 20px, 아래 300px 여백 */
+}
+
+.story_inner {
+    position: relative; /* 내부 이미지와 글자의 위치 기준 */
+    width: 100%; /* 부모 너비 사용 */
+    max-width: 700px; /* 최대 너비 제한 */
+    height: 430px; /* 영역 높이 */
+    margin: 0 auto; /* 가로 중앙 정렬 */
+}
+
+.story_left,
+.story_right {
+    display: contents; /* 자식 요소를 부모 레이아웃에 직접 참여시킴 */
+}
+
+.story_left figure {
+    position: absolute; /* 부모를 기준으로 이미지 위치 지정 */
+    overflow: hidden; /* 이미지가 영역 밖으로 나가지 않도록 숨김 */
+}
+
+.story_img01 {
+    left: -70px; /* 왼쪽으로 70px 이동 */
+    top: 170px; /* 위쪽에서 170px 위치 */
+    width: 185px; /* 이미지 너비 */
+    height: 210px; /* 이미지 높이 */
+}
+
+.story_img02 {
+    left: 130px; /* 왼쪽에서 130px 위치 */
+    top: 10px; /* 위쪽에서 10px 위치 */
+    width: 220px; /* 이미지 너비 */
+    height: 240px; /* 이미지 높이 */
+}
+
+.story_img03 {
+    position: absolute; /* 부모를 기준으로 위치 지정 */
+    left: 420px; /* 왼쪽에서 420px 위치 */
+    top: 100px; /* 위쪽에서 100px 위치 */
+    width: 550px; /* 이미지 너비 */
+    height: 550px; /* 이미지 높이 */
+    overflow: hidden; /* 영역 밖 이미지 숨김 */
+}
+
+.story_text {
+    position: absolute; /* 부모를 기준으로 글자 위치 지정 */
+    left: -70px; /* 왼쪽으로 70px 이동 */
+    top: 500px; /* 위쪽에서 500px 위치 */
+    width: 400px; /* 글 영역 너비 */
+    margin: 0; /* 기본 바깥 여백 제거 */
+    text-align: right; /* 글자 오른쪽 정렬 */
+}
+
+.story_text h2 {
+    font-size: 27px; /* 제목 글자 크기 */
+}
+
+.story_text p {
+    font-size: 16px; /* 본문 글자 크기 */
+    margin: 5px 0; /* 위아래 여백 5px */
+}
+
+.story_text span {
+    font-size: 12px; /* 보조 글자 크기 */
+}
+
+
+/* =========================
+   06. SECTION 02 : CAFE MAP
+   카페 지도 영역
+========================= */
+
+.map_section {
+    padding: 100px 20px 80px; /* 위 100px, 좌우 20px, 아래 80px 여백 */
+}
+
+.map_inner {
+    width: 100%; /* 부모 너비 사용 */
+    max-width: 1000px; /* 최대 너비 제한 */
+    margin: 0 auto; /* 가로 중앙 정렬 */
+}
+
+.map_visual {
+    position: relative; /* 지도와 사진의 위치 기준 */
+    width: 100%; /* 전체 너비 */
+    height: 530px; /* 지도 영역 높이 */
+}
+
+.map_img {
+    position: absolute; /* 부모를 기준으로 위치 지정 */
+    left: 50%; /* 가로 중앙 위치 */
+    top: 40px; /* 위쪽에서 40px 위치 */
+    width: 680px; /* 지도 이미지 너비 */
+    height: 450px; /* 지도 이미지 높이 */
+    transform: translateX(-50%); /* 이미지 자체를 왼쪽으로 절반 이동해 중앙 정렬 */
+    z-index: 1; /* 사진보다 뒤쪽에 배치 */
+}
+
+.map_photo {
+    position: absolute; /* 지도 영역을 기준으로 위치 지정 */
+    border-radius: 50%; /* 사진을 원형으로 표시 */
+    overflow: hidden; /* 원 밖의 이미지 숨김 */
+    transform: scale(1); /* 기본 크기 100% */
+    transform-origin: center center; /* 중앙을 기준으로 확대 */
+    transition: transform 0.5s ease; /* 확대 효과를 부드럽게 적용 */
+    z-index: 2; /* 지도 이미지보다 앞쪽에 배치 */
+}
+
+.map_photo:hover {
+    transform: scale(1.2); /* 마우스를 올리면 1.2배 확대 */
+    z-index: 10; /* 확대된 사진을 다른 사진보다 앞에 표시 */
+}
+
+.map_photo img {
+    width: 100%; /* 부모 너비 채우기 */
+    height: 100%; /* 부모 높이 채우기 */
+    object-fit: cover; /* 이미지 비율을 유지하며 영역 채우기 */
+    filter: grayscale(60%); /* 기본 상태에서 채도를 낮춰 흑백 느낌 적용 */
+    transition: filter 0.5s ease; /* 필터 변화에 부드러운 효과 */
+}
+
+.map_photo:hover img {
+    filter: grayscale(0%) brightness(120%); /* 마우스를 올리면 컬러 복원 및 밝기 증가 */
+}
+
+.photo01 {
+    top: 0; /* 위쪽에 배치 */
+    left: 15%; /* 왼쪽에서 15% 위치 */
+    width: 180px; /* 사진 너비 */
+    height: 180px; /* 사진 높이 */
+}
+
+.photo02 {
+    top: 0; /* 위쪽에 배치 */
+    right: 0; /* 오른쪽 끝에 배치 */
+    width: 150px; /* 사진 너비 */
+    height: 150px; /* 사진 높이 */
+}
+
+.photo03 {
+    top: 180px; /* 위쪽에서 180px 위치 */
+    right: -55px; /* 오른쪽으로 55px 벗어나게 배치 */
+    width: 180px; /* 사진 너비 */
+    height: 180px; /* 사진 높이 */
+}
+
+.photo04 {
+    right: 13%; /* 오른쪽에서 13% 위치 */
+    bottom: -50px; /* 아래쪽으로 50px 벗어나게 배치 */
+    width: 210px; /* 사진 너비 */
+    height: 210px; /* 사진 높이 */
+}
+
+.photo05 {
+    left: 42%; /* 왼쪽에서 42% 위치 */
+    bottom: -100px; /* 아래쪽으로 100px 벗어나게 배치 */
+    width: 160px; /* 사진 너비 */
+    height: 160px; /* 사진 높이 */
+}
+
+.photo06 {
+    top: 180px; /* 위쪽에서 180px 위치 */
+    left: 0; /* 왼쪽 끝에 배치 */
+    width: 210px; /* 사진 너비 */
+    height: 210px; /* 사진 높이 */
+}
+
+.map_text {
+    margin-top: 20px; /* 지도 아래쪽 글 영역 여백 */
+}
+
+.map_text h2 {
+    color: var(--main-color); /* 제목 글자색 */
+    font-size: 27px; /* 제목 글자 크기 */
+}
+
+.map_text p {
+    margin: 5px 0; /* 위아래 여백 */
+    font-size: 16px; /* 본문 글자 크기 */
+}
+
+.map_text span {
+    font-size: 12px; /* 보조 글자 크기 */
+}
+
+
+/* =========================
+   07. SECTION 03 : CAFE STORY
+   카페 스토리 영역
+========================= */
+
+.cafe_story {
+    padding: 100px 20px; /* 위아래 100px, 좌우 20px 여백 */
+}
+
+.cafe_story_inner {
+    display: grid; /* CSS Grid 레이아웃 사용 */
+    grid-template-columns: 570px 230px; /* 두 개의 열 너비 지정 */
+    grid-template-rows: 240px 220px 100px; /* 세 개의 행 높이 지정 */
+    align-items: start; /* 각 요소를 행의 위쪽에 정렬 */
+    gap: 20px; /* 행과 열 사이 간격 */
+    width: 100%; /* 전체 너비 */
+    max-width: 1000px; /* 최대 너비 제한 */
+    min-height: 650px; /* 최소 높이 확보 */
+    margin: 0 auto; /* 가로 중앙 정렬 */
+}
+
+.cafe_main {
+    grid-column: 1; /* 첫 번째 열에 배치 */
+    grid-row: 1 / 3; /* 첫 번째 행부터 세 번째 행 직전까지 차지 */
+    width: 570px; /* 메인 이미지 너비 */
+    height: 640px; /* 메인 이미지 높이 */
+    overflow: hidden; /* 이미지 영역 밖 숨김 */
+}
+
+.cafe_sub01 {
+    grid-column: 2; /* 두 번째 열에 배치 */
+    grid-row: 1; /* 첫 번째 행에 배치 */
+    width: 210px; /* 서브 이미지 너비 */
+    height: 225px; /* 서브 이미지 높이 */
+    overflow: hidden; /* 이미지 영역 밖 숨김 */
+}
+
+.cafe_sub02 {
+    grid-column: 2; /* 두 번째 열에 배치 */
+    grid-row: 2; /* 두 번째 행에 배치 */
+    justify-self: end; /* 그리드 영역 오른쪽 정렬 */
+    width: 205px; /* 서브 이미지 너비 */
+    height: 220px; /* 서브 이미지 높이 */
+    overflow: hidden; /* 이미지 영역 밖 숨김 */
+    transform: translate(100px, -110px); /* 오른쪽 100px, 위쪽 110px 이동 */
+}
+
+.cafe_story_text {
+    grid-column: 2; /* 두 번째 열에 배치 */
+    grid-row: 3; /* 세 번째 행에 배치 */
+    width: 400px; /* 글 영역 너비 */
+    margin-top: 10px; /* 위쪽 여백 */
+}
+
+.cafe_story_text h2,
+.cafe_story_text p {
+    color: #6F8A49; /* 제목과 본문에 그린 컬러 적용 */
+}
+
+.cafe_story_text h2 {
+    font-size: 27px; /* 제목 글자 크기 */
+}
+
+.cafe_story_text p {
+    margin: 5px 0; /* 위아래 여백 */
+    font-size: 16px; /* 본문 글자 크기 */
+}
+
+.cafe_story_text span {
+    font-size: 12px; /* 보조 글자 크기 */
+}
+
+
+/* =========================
+   08. SECTION 04 : CAFE GALLERY
+   카페 갤러리 영역
+========================= */
+
+.gallery {
+    width: 100%; /* 전체 너비 */
+    padding: 100px 0; /* 위아래 여백 */
+    overflow: hidden; /* 영역 밖으로 넘치는 요소 숨김 */
+    background-color: var(--bg-color); /* 갤러리 배경색 */
+}
+
+.gallery_inner {
+    width: 100%; /* 부모 너비 사용 */
+    max-width: 1000px; /* 최대 너비 제한 */
+    margin: 0 auto; /* 가로 중앙 정렬 */
+    text-align: center; /* 내부 텍스트 중앙 정렬 */
+}
+
+/* Swiper 영역 */
+.gallerySwiper {
+    width: 100%; /* 슬라이더 너비 */
+    padding: 60px 0 90px; /* 위 60px, 좌우 0, 아래 90px 여백 */
+    overflow: hidden; /* 슬라이더 영역 밖 숨김 */
+    border-radius: 15px; /* 모서리 둥글게 */
+    background-color: var(--white); /* 슬라이더 배경색 */
+}
+
+.gallerySwiper .swiper-slide {
+    width: 260px; /* 슬라이드 너비 */
+    height: 260px; /* 슬라이드 높이 */
+    overflow: hidden; /* 이미지 영역 밖 숨김 */
+    border-radius: 8px; /* 슬라이드 모서리 둥글게 */
+}
+
+.gallerySwiper .swiper-slide img {
+    display: block; /* 이미지 아래 불필요한 여백 제거 */
+    width: 100%; /* 슬라이드 너비 채우기 */
+    height: 100%; /* 슬라이드 높이 채우기 */
+    object-fit: cover; /* 이미지 비율을 유지하며 영역 채우기 */
+}
+
+/* 페이지네이션 */
+.gallerySwiper .swiper-pagination {
+    bottom: 20px; /* 페이지네이션 아래쪽 위치 */
+}
+
+.gallerySwiper .swiper-pagination-bullet {
+    width: 5px; /* 페이지 표시 점 너비 */
+    height: 5px; /* 페이지 표시 점 높이 */
+    margin: 0 3px !important; /* 점 사이 좌우 간격, Swiper 기본값보다 우선 적용 */
+    background-color: var(--main-color); /* 기본 페이지 점 색상 */
+    opacity: 0.35; /* 기본 페이지 점 투명도 */
+}
+
+.gallerySwiper .swiper-pagination-bullet-active {
+    background-color: var(--point-color); /* 활성 페이지 점 색상 */
+    opacity: 1; /* 활성 점은 불투명하게 표시 */
+    transform: scale(1.3); /* 활성 점 크기를 1.3배 확대 */
+}
+
+/* 갤러리 제목 */
+.gallery .section_title {
+    margin-top: 45px; /* 슬라이더와 제목 사이 여백 */
+    text-align: center; /* 제목 영역 중앙 정렬 */
+}
+
+.gallery .section_title h2,
+.gallery .section_title p,
+.gallery .section_title span {
+    color: #2E8CA4; /* 제목, 본문, 보조 글자에 블루 컬러 적용 */
+}
+
+.gallery .section_title h2 {
+    font-size: 27px; /* 제목 글자 크기 */
+}
+
+.gallery .section_title p {
+    margin: 5px 0; /* 위아래 여백 */
+    font-size: 16px; /* 본문 글자 크기 */
+}
+
+.gallery .section_title span {
+    font-size: 12px; /* 보조 글자 크기 */
+}
+
+
+/* =========================
+   09. SECTION 05 : CAFE PICKS
+   카페 음료 추천 영역
+========================= */
+
+.picks {
+    position: relative; /* 배경 장식의 위치 기준 */
+}
+
+.picks_inner {
+    position: relative; /* 발자국과 앞뒤 순서를 지정하기 위한 기준 */
+    z-index: 2; /* 발자국보다 앞쪽에 배치 */
+    display: flex; /* 제목과 음료 목록 가로 배치 */
+    align-items: center; /* 세로 중앙 정렬 */
+    gap: 50px; /* 제목과 목록 사이 간격 */
+    width: 100%; /* 전체 너비 */
+    max-width: 1000px; /* 최대 너비 제한 */
+    margin: 0 auto; /* 가로 중앙 정렬 */
+}           
+
+.picks_title {
+    flex-shrink: 0; /* 공간이 부족해도 제목 너비 유지 */
+    width: 178px; /* 제목 영역 너비 */
+    padding: 200px 0; /* 위아래 여백으로 영역 높이 확보 */
+}
+
+.picks_title h2 {
+    color: var(--point-color); /* 제목 강조색 */
+    font-size: 27px; /* 제목 글자 크기 */
+}
+
+.picks_title p {
+    margin: 5px 0; /* 위아래 여백 */
+    font-size: 16px; /* 본문 글자 크기 */
+    letter-spacing: 0.5px; /* 글자 사이 간격 */
+}
+
+.picks_title span {
+    font-size: 12px; /* 보조 글자 크기 */
+    line-height: 1.6; /* 줄 간격 */
+}
+
+.pick_click {
+    display: inline-block; /* 너비와 여백 조절 가능하도록 설정 */
+    margin-top: 15px; /* 위쪽 여백 */
+    color: var(--main-color); /* 안내 문구 글자색 */
+    font-size: 10px; /* 글자 크기 */
+    font-weight: 600; /* 글자 굵기 */
+    letter-spacing: 1px; /* 글자 사이 간격 */
+    transition: 0.3s; /* 변화에 부드러운 효과 */
+}
+
+.pick_click span {
+    display: inline-block; /* 화살표 이동 효과 적용 */
+    margin-right: 5px; /* 오른쪽 여백 */
+    font-size: 14px; /* 화살표 크기 */
+    transition: 0.3s; /* 이동 효과를 부드럽게 적용 */
+}
+
+.pick_click:hover {
+    color: var(--sub-color); /* 마우스를 올리면 글자색 변경 */
+}
+
+.pick_click:hover span {
+    transform: translateX(5px); /* 화살표를 오른쪽으로 5px 이동 */
+}
+
+.picks_list {
+    display: grid; /* 음료 목록을 그리드로 배치 */
+    flex: 1; /* 남은 공간을 음료 목록이 차지 */
+    grid-template-columns: repeat(4, 1fr); /* 동일한 너비의 4열 구성 */
+    gap: 25px 15px; /* 행 간격 25px, 열 간격 15px */
+}
+
+.pick_item {
+    text-align: center; /* 음료 이름 중앙 정렬 */
+}
+
+.pick_item figure {
+    display: flex; /* 이미지 중앙 배치 */
+    justify-content: center; /* 가로 중앙 정렬 */
+    align-items: center; /* 세로 중앙 정렬 */
+    width: 90px; /* 음료 이미지 영역 너비 */
+    height: 140px; /* 음료 이미지 영역 높이 */
+    margin: 0 auto 10px; /* 좌우 중앙 정렬 및 아래 여백 */
+    overflow: hidden; /* 이미지 영역 밖 숨김 */
+    background-color: var(--white); /* 이미지 영역 배경색 */
+    border-radius: 50px 50px 0 0; /* 위쪽 모서리만 둥글게 */
+}
+
+.pick_item:nth-child(-n+4) figure {
+    border-radius: 50px 50px 0 0; /* 첫 번째부터 네 번째까지 위쪽 둥글게 */
+}
+
+.pick_item:nth-child(n+5) figure {
+    border-radius: 0 0 50px 50px; /* 다섯 번째부터 아래쪽 둥글게 */
+}
+
+.pick_item img {
+    width: 75%; /* 이미지 너비를 부모의 75%로 설정 */
+    height: 75%; /* 이미지 높이를 부모의 75%로 설정 */
+    object-fit: contain; /* 이미지 비율을 유지하며 내부에 맞춤 */
+    transition: transform 0.4s; /* 확대 효과를 부드럽게 적용 */
+}
+
+.pick_item:hover img {
+    transform: scale(1.1); /* 마우스를 올리면 이미지 1.1배 확대 */
+}
+
+.pick_item h3 {
+    color: var(--text-color); /* 음료 이름 글자색 */
+    font-size: 11px; /* 음료 이름 글자 크기 */
+    font-weight: 400; /* 글자 굵기 */
+}
+
+/* PICKS 배경 발자취 GIF */
+.gallery_footprint {
+    position: absolute; /* 부모 영역을 기준으로 배치 */
+    top: -200px; /* 위쪽으로 200px 이동 */
+    right: 0; /* 오른쪽 끝에 배치 */
+    width: 1500px; /* GIF 너비 */
+    height: auto; /* 원본 비율에 맞춰 높이 자동 조절 */
+    z-index: 0; /* 콘텐츠 뒤쪽에 배치 */
+    pointer-events: none; /* 마우스 동작 방해 방지 */
+    opacity: 50%; /* 투명도 50% */
+}
+
+.gallery_footprint img {
+    display: block; /* 이미지 아래 불필요한 여백 제거 */
+    width: 100%; /* 부모 너비 채우기 */
+    height: auto; /* 이미지 비율에 맞춰 높이 자동 조절 */
+    object-fit: contain; /* 이미지 전체가 보이도록 맞춤 */
+    transform: scaleX(-1); /* 좌우 반전 */
+}
+
+
+/* =========================
+   10. DRINK POPUP
+   음료 상세 팝업
+========================= */
+
+.drink_popup {
+    position: fixed; /* 화면에 고정하여 스크롤과 무관하게 표시 */
+    top: 0; /* 화면 위쪽에 붙임 */
+    left: 0; /* 화면 왼쪽에 붙임 */
+    display: none; /* 기본 상태에서 팝업 숨김 */
+    justify-content: center; /* 팝업 가로 중앙 정렬 */
+    align-items: center; /* 팝업 세로 중앙 정렬 */
+    width: 100%; /* 화면 전체 너비 */
+    height: 100%; /* 화면 전체 높이 */
+    background: rgba(0, 0, 0, 0.5); /* 반투명 검정 배경 */
+    z-index: 9999; /* 다른 요소보다 앞쪽에 표시 */
+}
+
+.drink_popup.active {
+    display: flex; /* active 클래스가 붙으면 팝업 표시 */
+}
+
+.popup_inner {
+    position: relative; /* 닫기 버튼의 위치 기준 */
+    width: 500px; /* 팝업 너비 */
+    max-width: 90%; /* 화면이 좁으면 너비를 최대 90%로 제한 */
+    padding: 40px; /* 팝업 내부 여백 */
+    border-radius: 15px; /* 팝업 모서리 둥글게 */
+    background: var(--bg-color); /* 팝업 배경색 */
+    text-align: center; /* 팝업 내부 글자 중앙 정렬 */
+}
+
+.popup_close {
+    position: absolute; /* 팝업 내부를 기준으로 위치 지정 */
+    top: 12px; /* 위쪽에서 12px 위치 */
+    right: 18px; /* 오른쪽에서 18px 위치 */
+    border: none; /* 기본 테두리 제거 */
+    background: none; /* 기본 배경 제거 */
+    color: var(--main-color); /* 닫기 버튼 색상 */
+    font-size: 30px; /* X 글자 크기 */
+    cursor: pointer; /* 마우스 커서를 손가락 모양으로 변경 */
+}
+
+.popup_img {
+    width: 180px; /* 팝업 이미지 너비 */
+    height: 220px; /* 팝업 이미지 높이 */
+    margin: 0 auto 20px; /* 중앙 정렬 및 아래 여백 */
+}
+
+.popup_img img {
+    width: 100%; /* 이미지 영역 너비 채우기 */
+    height: 100%; /* 이미지 영역 높이 채우기 */
+    object-fit: contain; /* 이미지 전체가 보이도록 비율 유지 */
+}
+
+.popup_text span {
+    color: var(--point-color); /* 팝업 상단 영문 글자색 */
+    font-size: 11px; /* 글자 크기 */
+    letter-spacing: 2px; /* 글자 사이 간격 */
+}
+
+.popup_text h2 {
+    margin: 10px 0; /* 위아래 여백 */
+    font-size: 23px; /* 음료 이름 글자 크기 */
+}
+
+.popup_text p {
+    font-size: 13px; /* 음료 설명 글자 크기 */
+    line-height: 1.8; /* 줄 간격 */
+}
+
+
+/* =========================
+   11. SECTION 06 : BOTTOM GALLERY
+   하단 카페 갤러리
+========================= */
+
+.bottom_gallery {
+    padding: 100px 20px; /* 위아래 100px, 좌우 20px 여백 */
+}
+
+.bottom_inner {
+    display: flex; /* 카페 사진 가로 배치 */
+    justify-content: center; /* 사진 전체 중앙 정렬 */
+    gap: 50px; /* 사진 사이 간격 */
+    width: 100%; /* 전체 너비 */
+    max-width: 1000px; /* 최대 너비 제한 */
+    margin: 0 auto; /* 가로 중앙 정렬 */
+}
+
+.bottom_inner figure {
+    width: 280px; /* 사진 너비 */
+    height: 280px; /* 사진 높이 */
+    overflow: hidden; /* 사진 영역 밖 숨김 */
+    cursor: pointer; /* 클릭 가능한 손가락 커서 */
+}
+
+.bottom_inner img {
+    transition: transform 0.5s; /* 확대 효과를 부드럽게 적용 */
+}
+
+.bottom_inner figure:hover img {
+    transform: scale(1.1); /* 마우스를 올리면 사진 1.1배 확대 */
+}
+
+
+/* =========================
+   BOTTOM CAFE DETAIL
+   하단 카페 상세 정보
+========================= */
+
+.bottom_detail {
+    position: relative; /* 내부 요소의 위치 기준 */
+    display: flex; /* 이미지와 상세 정보 가로 배치 */
+    align-items: center; /* 세로 중앙 정렬 */
+    gap: 40px; /* 이미지와 글 사이 간격 */
+    width: 100%; /* 전체 너비 */
+    max-width: 1000px; /* 최대 너비 제한 */
+    margin: 50px auto 0; /* 위쪽 여백 50px 및 가로 중앙 정렬 */
+    padding: 35px; /* 내부 여백 */
+    border-radius: 15px; /* 모서리 둥글게 */
+    background-color: var(--white); /* 상세 정보 배경색 */
+}
+
+.bottom_detail.active {
+    display: flex; /* active 클래스가 붙으면 상세 정보 표시 */
+}
+
+.detail_close {
+    position: absolute; /* 상세 영역을 기준으로 위치 지정 */
+    top: 15px; /* 위쪽에서 15px 위치 */
+    right: 20px; /* 오른쪽에서 20px 위치 */
+    border: none; /* 기본 테두리 제거 */
+    background: none; /* 기본 배경 제거 */
+    color: var(--text-color); /* 닫기 버튼 색상 */
+    font-size: 30px; /* X 글자 크기 */
+    cursor: pointer; /* 클릭 가능한 손가락 커서 */
+}
+
+.detail_img {
+    flex-shrink: 0; /* 이미지 영역이 줄어들지 않도록 고정 */
+    width: 45%; /* 전체 영역의 45% 너비 */
+    overflow: hidden; /* 이미지 영역 밖 숨김 */
+}
+
+.detail_img img {
+    width: 100%; /* 이미지 영역 너비 채우기 */
+    height: 280px; /* 이미지 높이 */
+    object-fit: cover; /* 이미지 비율을 유지하며 영역 채우기 */
+}
+
+.detail_text {
+    flex: 1; /* 남은 공간을 글 영역이 차지 */
+    color: var(--text-color); /* 상세 글자색 */
+}
+
+.detail_text > span {
+    color: var(--text-color); /* 상단 영문 글자색 */
+    font-size: 11px; /* 글자 크기 */
+    letter-spacing: 2px; /* 글자 사이 간격 */
+}
+
+.detail_text h2 {
+    margin: 15px 0; /* 위아래 여백 */
+    font-size: 25px; /* 카페 이름 글자 크기 */
+}
+
+.detail_desc {
+    margin-bottom: 25px; /* 아래쪽 여백 */
+    color: var(--text-color); /* 설명 글자색 */
+    font-size: 14px; /* 설명 글자 크기 */
+    line-height: 1.8; /* 줄 간격 */
+    white-space: pre-line; /* HTML의 줄바꿈을 화면에도 반영 */
+}
+
+.detail_text ul {
+    border-top: 1px solid #e5ddd5; /* 목록 위쪽 구분선 */
+}
+
+.detail_text li {
+    display: flex; /* 항목 제목과 내용을 가로 배치 */
+    gap: 15px; /* 제목과 내용 사이 간격 */
+    padding: 12px 0; /* 위아래 안쪽 여백 */
+    border-bottom: 1px solid #e5ddd5; /* 항목 아래 구분선 */
+    font-size: 12px; /* 항목 글자 크기 */
+}
+
+.detail_text li strong {
+    width: 85px; /* 항목 제목 너비 */
+    color: var(--main-color); /* 항목 제목 글자색 */
+}
+
+.detail_text li span {
+    color: var(--text-color); /* 항목 내용 글자색 */
+}
+
+/* 카페별 컬러 */
+.bottom_detail.cafe-brown {
+    --cafe-color: #B67C52; /* 브라운 테마 컬러 */
+}
+
+.bottom_detail.cafe-pink {
+    --cafe-color: #d47783; /* 핑크 테마 컬러 */
+}
+
+.bottom_detail.cafe-green {
+    --cafe-color: #7F9B72; /* 그린 테마 컬러 */
+}
+
+.bottom_detail .detail_text h2,
+.bottom_detail .detail_text li strong {
+    color: var(--cafe-color); /* 선택된 카페 테마에 맞춰 글자색 변경 */
+}
+
+
+/* =========================
+   12. FOOTER : 하단 영역
+========================= */
+
+#footer {
+    width: 100%; /* 화면 전체 너비 */
+    padding: 70px 20px 25px; /* 위 70px, 좌우 20px, 아래 25px 여백 */
+    background-color: #E8CFB9; /* 푸터 배경색 */
+}
+
+.footer_inner {
+    display: flex; /* 푸터 내부 요소 가로 배치 */
+    justify-content: space-between; /* 요소 사이 여백 분배 */
+    align-items: flex-start; /* 요소를 위쪽 기준으로 정렬 */
+    gap: 30px; /* 요소 사이 간격 */
+    width: 100%; /* 전체 너비 */
+    max-width: 1200px; /* 최대 너비 제한 */
+    margin: 0 auto; /* 가로 중앙 정렬 */
+}
+
+.footer_logo {
+    display: flex; /* 로고와 글자를 유연하게 배치 */
+    flex-direction: column; /* 세로 방향 배치 */
+    align-items: center; /* 가로 중앙 정렬 */
+    text-align: left; /* 글자 왼쪽 정렬 */
+    transform: translateY(-15px); /* 위로 15px 이동 */
+}
+
+.footer_logo img {
+    width: 110px; /* 푸터 로고 너비 */
+    height: auto; /* 이미지 비율에 맞춰 높이 자동 조절 */
+    margin-bottom: 12px; /* 로고 아래 여백 */
+}
+
+.footer_logo h2 {
+    margin-bottom: 5px; /* 제목 아래 여백 */
+    color: #65412D; /* 제목 글자색 */
+    font-size: 19.8px; /* 제목 글자 크기 */
+    font-weight: 800; /* 매우 굵은 글자 */
+}
+
+.footer_logo p {
+    margin: 0; /* 기본 바깥 여백 제거 */
+    color: #65412D; /* 설명 글자색 */
+    font-size: 9px; /* 설명 글자 크기 */
+    letter-spacing: -0.2px; /* 글자 사이 간격을 좁힘 */
+}
+
+.footer_logo .footer_slogan {
+    display: inline-block; /* 문구에 크기와 여백 설정 가능 */
+    font-size: 11.8px; /* 슬로건 글자 크기 */
+    font-weight: 700; /* 굵은 글자 */
+    letter-spacing: 0; /* 기본 글자 간격 */
+}
+
+.footer_menu,
+.footer_contact {
+    min-height: 150px; /* 최소 높이 확보 */
+    padding-left: 30px; /* 왼쪽 안쪽 여백 */
+    border-left: 1px solid rgba(89, 72, 59, 0.25); /* 왼쪽에 반투명 구분선 */
+}
+
+.footer_menu h3,
+.footer_contact h3 {
+    margin-bottom: 10px; /* 제목 아래 여백 */
+    color: var(--text-color); /* 제목 글자색 */
+    font-size: 13px; /* 제목 글자 크기 */
+    font-weight: 600; /* 글자 굵기 */
+}
+
+.footer_menu li {
+    font-size: 12px; /* 메뉴 글자 크기 */
+    line-height: 2.2; /* 메뉴 줄 간격 */
+}
+
+.footer_contact p {
+    font-size: 12px; /* 연락처 및 운영 정보 글자 크기 */
+    line-height: 2; /* 줄 간격 */
+}
+
+.copyright {
+    width: 100%; /* 전체 너비 */
+    max-width: 1200px; /* 최대 너비 제한 */
+    margin: 50px auto 0; /* 위쪽 여백 및 가로 중앙 정렬 */
+    padding-top: 20px; /* 위쪽 안쪽 여백 */
+    border-top: 1px solid rgba(89, 72, 59, 0.2); /* 위쪽 반투명 구분선 */
+    font-size: 11px; /* 저작권 글자 크기 */
+    line-height: 1.8; /* 줄 간격 */
+}
+
+
+/* =========================
+   13. FULL SCREEN HEIGHT
+   섹션 최소 화면 높이 설정
+========================= */
+
+.story,
+.map_section,
+.cafe_story,
+.gallery,
+.picks,
+.bottom_gallery {
+    min-height: 100vh; /* 브라우저 화면 높이만큼 최소 높이 설정 */
+    min-height: 100svh; /* 모바일 주소창을 고려한 실제 화면 높이 기준 */
+    box-sizing: border-box; /* 여백과 테두리를 너비·높이에 포함 */
+}
+
+
+/* =========================
+   14. CUSTOM CURSOR & FOOTPRINT TRAIL
+   사용자 지정 커서와 발자국 효과
+========================= */
+
+.cursor {
+    position: fixed; /* 화면에 고정하여 마우스를 따라다니게 설정 */
+    width: 50px; /* 커서 이미지 너비 */
+    height: 50px; /* 커서 이미지 높이 */
+    background-image: url("../img/foot_2.gif"); /* 커서에 사용할 GIF 이미지 */
+    background-size: contain; /* 이미지 비율을 유지하며 영역 안에 맞춤 */
+    background-position: center; /* 이미지 중앙 정렬 */
+    background-repeat: no-repeat; /* 이미지 반복 방지 */
+    z-index: 10000; /* 화면에서 가장 앞쪽에 표시 */
+    pointer-events: none; /* 커서가 클릭을 방해하지 않도록 설정 */
+    user-select: none; /* 이미지 선택 방지 */
+    transition: filter 0.3s ease; /* 필터 변화에 부드러운 효과 */
+}
+
+.footprint_trail {
+    position: fixed; /* 화면에 고정 */
+    inset: 0; /* 위·오른쪽·아래·왼쪽을 모두 0으로 설정 */
+    z-index: 9999; /* 커서 바로 뒤쪽에 배치 */
+    pointer-events: none; /* 마우스 클릭 방해 방지 */
+    overflow: hidden; /* 영역 밖 발자국 숨김 */
+}
+
+.footprint {
+    position: absolute; /* 발자국 컨테이너를 기준으로 위치 지정 */
+    width: 22px; /* 발자국 너비 */
+    height: 32px; /* 발자국 높이 */
+    background: url("../img/ezgif_gif_maker.gif") no-repeat center / contain; /* 발자국 이미지, 반복 없음, 중앙 정렬, 영역 안에 맞춤 */
+    opacity: 0; /* 기본 상태에서는 투명하게 설정 */
+    transform-origin: center; /* 중앙을 기준으로 회전 및 확대 */
+    animation: footprintFade 1.5s ease-out forwards; /* 1.5초 동안 발자국 사라지는 애니메이션 실행 */
+}
+
+@keyframes footprintFade {
+    0% {
+        opacity: 0.7; /* 시작할 때 투명도 70% */
+        transform: scale(0.8) rotate(var(--angle)); /* 80% 크기에서 이동 방향에 맞춰 회전 */
+    }
+
+    100% {
+        opacity: 0; /* 끝날 때 완전히 투명 */
+        transform: scale(0.5) rotate(var(--angle)); /* 50% 크기로 줄어들며 회전 유지 */
+    }
+}
+
+
+/* =========================
+   15. RESPONSIVE : TABLET
+   태블릿 반응형 (1100px 이하)
+========================= */
+
+@media (max-width: 1100px) {
+
+    .header_inner {
+        padding: 0 20px; /* 헤더 좌우 여백 축소 */
+    }
+
+    .logo {
+        width: 180px; /* 로고 너비 축소 */
+    }
+
+    .nav {
+        margin-left: 30px; /* 메뉴 왼쪽 여백 축소 */
+    }
+
+    .gnb {
+        gap: 20px; /* 메인 메뉴 사이 간격 축소 */
+    }
+
+    .story_inner {
+        max-width: 850px; /* 스토리 영역 최대 너비 조정 */
+    }
+
+    .story_right {
+        width: 60%; /* 오른쪽 영역 너비 60% */
+    }
+
+    .story_img03 {
+        height: 550px; /* 세 번째 이미지 높이 조정 */
+    }
+
+    .map_visual {
+        transform: scale(0.85); /* 지도 영역 전체를 85%로 축소 */
+        transform-origin: top center; /* 위쪽 중앙을 기준으로 축소 */
+        margin-bottom: -80px; /* 축소로 생긴 아래쪽 공간 보정 */
+    }
+
+    .cafe_story_inner {
+        transform: scale(0.85); /* 카페 스토리 영역 전체를 85%로 축소 */
+        transform-origin: top center; /* 위쪽 중앙을 기준으로 축소 */
+        margin-bottom: -100px; /* 축소로 생긴 아래쪽 공간 보정 */
+    }
+
+    .gallery_box figure {
+        width: 30%; /* 갤러리 이미지 너비를 30%로 설정 */
+    }
+
+    .picks_inner {
+        gap: 50px; /* 제목과 음료 목록 사이 간격 */
+    }
+
+    .bottom_inner figure {
+        width: 30%; /* 하단 카페 사진 너비를 30%로 설정 */
+    }
+}
+
+
+/* =========================
+   16. RESPONSIVE : MOBILE (768px)
+   모바일 반응형 (768px 이하)
+========================= */
+
+@media (max-width: 768px) {
+
+    #header {
+        height: auto; /* 내용에 따라 헤더 높이 자동 조절 */
+    }
+
+    .header_inner {
+        display: flex; /* 내부 요소를 유연하게 배치 */
+        flex-direction: column; /* 내부 요소 세로 배치 */
+        flex-wrap: nowrap; /* 다음 줄로 넘어가지 않도록 설정 */
+        align-items: flex-start; /* 왼쪽 기준 정렬 */
+        width: 100%; /* 전체 너비 */
+        height: auto; /* 내용에 따라 높이 자동 조절 */
+        min-height: 145px; /* 최소 높이 확보 */
+        box-sizing: border-box; /* 여백을 전체 크기에 포함 */
+        padding: 10px 20px 15px; /* 위 10px, 좌우 20px, 아래 15px 여백 */
+    }
+
+    .header_inner::before {
+        display: none; /* PC 헤더의 장식 선 숨김 */
+    }
+
+    .header_inner .logo {
+        align-self: flex-start; /* 로고를 왼쪽에 정렬 */
+        width: 150px; /* 모바일 로고 너비 */
+        height: 60px; /* 모바일 로고 높이 */
+        margin: 0 auto 0 0; /* 왼쪽 정렬 */
+        transform: none; /* 기존 이동 효과 제거 */
+    }
+
+    .header_inner .sns {
+        position: absolute; /* 헤더 내부를 기준으로 위치 지정 */
+        top: 25px; /* 위쪽에서 25px 위치 */
+        right: 20px; /* 오른쪽에서 20px 위치 */
+        margin: 0; /* 기본 여백 제거 */
+    }
+
+    .header_inner .nav {
+        position: relative; /* 메뉴 아래 선의 위치 기준 */
+        flex: none; /* 남은 공간을 차지하는 설정 해제 */
+        width: 100%; /* 전체 너비 */
+        max-width: 100%; /* 최대 너비 제한 */
+        box-sizing: border-box; /* 여백을 전체 너비에 포함 */
+        margin: 10px 0 5px; /* 위 10px, 좌우 0, 아래 5px 여백 */
+        transform: none; /* PC에서 적용한 위쪽 이동 효과 제거 */
+    }
+
+    .nav::after {
+        content: ""; /* 가상 요소로 선 생성 */
+        position: absolute; /* 메뉴 영역을 기준으로 위치 지정 */
+        left: 0; /* 왼쪽 끝에 배치 */
+        bottom: 7px; /* 아래쪽에서 7px 위치 */
+        width: 100%; /* 메뉴 전체 너비 */
+        height: 1px; /* 선 두께 */
+        background-color: var(--main-color); /* 선 색상 */
+        opacity: 0.5; /* 선 투명도 */
+        pointer-events: none; /* 선이 클릭을 방해하지 않도록 설정 */
+    }
+
+    .gnb {
+        display: flex; /* 메인 메뉴 가로 배치 */
+        justify-content: space-between; /* 메뉴 사이 여백 분배 */
+        align-items: center; /* 세로 중앙 정렬 */
+        gap: 8px; /* 메뉴 사이 간격 */
+        width: 100%; /* 전체 너비 */
+    }
+
+    .gnb > li {
+        flex: 1; /* 각 메뉴가 동일한 공간 차지 */
+        min-width: 0; /* 메뉴가 필요하면 줄어들 수 있도록 설정 */
+    }
+
+    .gnb > li > a {
+        font-size: 11px; /* 모바일 메뉴 글자 크기 */
+        white-space: nowrap; /* 메뉴 글자가 두 줄로 나뉘지 않도록 설정 */
+    }
+
+    .gnb > li > a::after {
+        left: 50%; /* 강조 점 가로 중앙 */
+        top: 33px; /* 메뉴 위쪽에서 33px 위치 */
+    }
+
+    .lnb {
+        display: none; /* 768px 이하에서는 기본 서브 메뉴 숨김 */
+    }
+
+    .map_section,
+    .cafe_story,
+    .gallery,
+    .picks,
+    .bottom_gallery {
+        padding: 60px 20px; /* 모바일 섹션 위아래 60px, 좌우 20px 여백 */
+    }
+
+    /* MAP : 지도 영역 */
+    .map_visual {
+        display: grid; /* 지도와 사진을 그리드로 배치 */
+        grid-template-columns: repeat(3, 1fr); /* 동일한 너비의 3열 구성 */
+        gap: 10px; /* 지도와 사진 사이 간격 */
+        height: auto; /* 내용에 따라 높이 자동 조절 */
+        margin: 0; /* 바깥 여백 제거 */
+        transform: none; /* PC 축소 효과 제거 */
+    }
+
+    .map_img {
+        position: relative; /* 일반적인 문서 흐름에 배치 */
+        grid-column: 1 / -1; /* 첫 번째 열부터 마지막 열까지 전체 차지 */
+        left: auto; /* PC 위치 설정 해제 */
+        top: auto; /* PC 위치 설정 해제 */
+        width: 100%; /* 전체 너비 */
+        height: auto; /* 이미지 비율에 맞춰 높이 자동 조절 */
+        aspect-ratio: 680 / 450; /* 가로세로 비율 680:450 유지 */
+        transform: none; /* PC 중앙 이동 효과 제거 */
+    }
+
+    .map_photo {
+        position: relative; /* 일반적인 문서 흐름에 배치 */
+        left: auto; /* PC 왼쪽 위치 해제 */
+        right: auto; /* PC 오른쪽 위치 해제 */
+        top: auto; /* PC 위쪽 위치 해제 */
+        bottom: auto; /* PC 아래쪽 위치 해제 */
+        width: 100%; /* 그리드 칸 너비 채우기 */
+        height: auto; /* 높이 자동 조절 */
+        aspect-ratio: 1; /* 정사각형 비율 유지 */
+        border-width: 3px; /* 테두리 두께 3px */
+    }
+
+    .map_text {
+        margin-top: 25px; /* 지도 아래 글 영역 여백 */
+    }
+
+    /* CAFE STORY : 카페 스토리 */
+    .cafe_story_inner {
+        display: grid; /* 그리드 레이아웃 유지 */
+        grid-template-columns: 1fr 1fr; /* 동일한 너비의 2열 구성 */
+        grid-template-rows: auto auto auto; /* 내용에 따라 행 높이 자동 조절 */
+        gap: 12px; /* 요소 사이 간격 */
+        min-height: auto; /* 최소 높이 제한 해제 */
+        margin: 0; /* 바깥 여백 제거 */
+        transform: none; /* PC 축소 효과 제거 */
+    }
+
+    .cafe_main {
+        grid-column: 1 / -1; /* 두 열 전체 차지 */
+        grid-row: 1; /* 첫 번째 행에 배치 */
+        width: 100%; /* 전체 너비 */
+        height: auto; /* 높이 자동 조절 */
+        aspect-ratio: 570 / 640; /* 원본 이미지 비율 유지 */
+    }
+
+    .cafe_sub01,
+    .cafe_sub02 {
+        grid-column: auto; /* 열 위치 자동 배치 */
+        grid-row: 2; /* 두 번째 행에 배치 */
+        justify-self: auto; /* 별도 정렬 설정 해제 */
+        width: 100%; /* 각 열 너비 채우기 */
+        height: auto; /* 높이 자동 조절 */
+        aspect-ratio: 1; /* 정사각형 비율 유지 */
+        transform: none; /* PC에서 적용한 이동 효과 제거 */
+    }
+
+    .cafe_story_text {
+        grid-column: 1 / -1; /* 두 열 전체 차지 */
+        grid-row: 3; /* 세 번째 행에 배치 */
+        width: 100%; /* 전체 너비 */
+        text-align: center; /* 글자 중앙 정렬 */
+    }
+
+    /* GALLERY : 기존 gallery_box 스타일 유지 */
+    .gallery_box {
+        min-height: auto; /* 최소 높이 제한 해제 */
+        padding: 15px; /* 내부 여백 */
+        gap: 10px; /* 요소 사이 간격 */
+    }
+
+    .gallery_box figure {
+        width: 33.33%; /* 갤러리 이미지 너비 */
+        height: auto; /* 높이 자동 조절 */
+        aspect-ratio: 1; /* 정사각형 비율 유지 */
+    }
+
+    /* PICKS : 음료 추천 */
+    .picks_inner {
+        flex-direction: column; /* 제목과 음료 목록 세로 배치 */
+        align-items: center; /* 가로 중앙 정렬 */
+    }
+
+    .picks_title {
+        width: 100%; /* 제목 영역 전체 너비 */
+        padding: 30px 0; /* 위아래 여백 */
+        text-align: center; /* 제목 중앙 정렬 */
+    }
+
+    .picks_list {
+        grid-template-columns: repeat(4, 1fr); /* 동일한 너비의 4열 구성 */
+        gap: 20px 10px; /* 행 간격 20px, 열 간격 10px */
+    }
+
+    .pick_item figure {
+        width: 100%; /* 부모 너비 채우기 */
+        max-width: 90px; /* 최대 너비 90px 제한 */
+        height: auto; /* 높이 자동 조절 */
+        aspect-ratio: 90 / 140; /* 원래 이미지 영역 비율 유지 */
+    }
+
+    .pick_item h3 {
+        font-size: 9px; /* 음료 이름 글자 크기 축소 */
+    }
+
+    /* BOTTOM GALLERY : 하단 갤러리 */
+    .bottom_inner {
+        gap: 10px; /* 사진 사이 간격 축소 */
+    }
+
+    .bottom_inner figure {
+        width: 33.33%; /* 사진 너비를 1/3로 설정 */
+        height: auto; /* 높이 자동 조절 */
+        aspect-ratio: 1; /* 정사각형 비율 유지 */
+    }
+
+    /* FOOTER : 하단 영역 */
+    .footer_inner {
+        flex-wrap: wrap; /* 공간이 부족하면 다음 줄로 배치 */
+        gap: 30px; /* 요소 사이 간격 */
+    }
+
+    .footer_logo {
+        width: 100%; /* 로고 영역 전체 너비 */
+    }
+
+    .footer_menu,
+    .footer_contact {
+        width: calc(50% - 15px); /* 각 영역 너비를 절반에서 15px 제외 */
+        padding-left: 15px; /* 왼쪽 안쪽 여백 */
+    }
+
+    .copyright {
+        margin-top: 30px; /* 저작권 영역 위쪽 여백 */
+    }
+
+    /* MAIN STORY : 메인 스토리 */
+    .story {
+        padding: 50px 20px; /* 위아래 50px, 좌우 20px 여백 */
+    }
+
+    .story_inner {
+        display: flex; /* 이미지와 글 영역 세로 배치 */
+        flex-direction: column; /* 세로 방향 정렬 */
+        gap: 20px; /* 요소 사이 간격 */
+        width: 100%; /* 전체 너비 */
+        max-width: 100%; /* 최대 너비 제한 해제 */
+        height: auto; /* 내용에 따라 높이 자동 조절 */
+        min-height: 0; /* 최소 높이 제한 해제 */
+    }
+
+    .story_img01,
+    .story_img02,
+    .story_img03 {
+        position: relative; /* 일반적인 문서 흐름에 배치 */
+        left: auto; /* PC 왼쪽 위치 해제 */
+        right: auto; /* PC 오른쪽 위치 해제 */
+        top: auto; /* PC 위쪽 위치 해제 */
+        bottom: auto; /* PC 아래쪽 위치 해제 */
+        transform: none; /* 기존 이동 효과 제거 */
+    }
+
+    .story_left {
+        display: flex; /* 왼쪽 이미지 가로 배치 */
+        gap: 15px; /* 이미지 사이 간격 */
+        width: 100%; /* 전체 너비 */
+    }
+
+    .story_left figure {
+        position: relative; /* 일반적인 문서 흐름에 배치 */
+        flex: 1; /* 두 이미지가 동일한 공간 차지 */
+        min-width: 0; /* 필요하면 너비 축소 허용 */
+        width: auto; /* 고정 너비 해제 */
+        height: 180px; /* 모바일 이미지 높이 */
+        overflow: hidden; /* 이미지 영역 밖 숨김 */
+    }
+
+    .story_right {
+        display: flex; /* 오른쪽 영역을 유연하게 배치 */
+        flex-direction: column; /* 이미지와 글 세로 배치 */
+        width: 100%; /* 전체 너비 */
+    }
+
+    .story_img03 {
+        width: 100%; /* 전체 너비 */
+        height: auto; /* 높이 자동 조절 */
+        aspect-ratio: 1 / 1; /* 정사각형 비율 유지 */
+        overflow: hidden; /* 이미지 영역 밖 숨김 */
+    }
+
+    .story_text {
+        position: relative; /* 일반적인 문서 흐름에 배치 */
+        left: auto; /* PC 왼쪽 위치 해제 */
+        right: auto; /* PC 오른쪽 위치 해제 */
+        top: auto; /* PC 위쪽 위치 해제 */
+        bottom: auto; /* PC 아래쪽 위치 해제 */
+        width: 100%; /* 전체 너비 */
+        margin: 20px 0 0; /* 위쪽 여백 20px */
+        text-align: center; /* 글자 중앙 정렬 */
+    }
+
+    .story_text h2 {
+        font-size: 22px; /* 모바일 제목 글자 크기 */
+    }
+}
+
+
+/* =========================
+   17. RESPONSIVE : SMALL MOBILE (480px)
+   작은 모바일 반응형 (480px 이하)
+========================= */
+
+@media (max-width: 480px) {
+
+    .gnb {
+        flex-wrap: nowrap; /* 메뉴가 다음 줄로 넘어가지 않도록 설정 */
+        justify-content: space-between; /* 메뉴 사이 여백 분배 */
+        gap: 4px; /* 메뉴 사이 간격 축소 */
+        width: 100%; /* 전체 너비 */
+    }
+
+    .gnb > li {
+        flex: 1; /* 각 메뉴가 동일한 공간 차지 */
+        min-width: 0; /* 메뉴 너비 축소 허용 */
+    }
+
+    .gnb > li > a {
+        padding: 15px 0; /* 위아래 클릭 영역 확보 */
+        font-size: 10px; /* 작은 화면용 글자 크기 */
+        white-space: nowrap; /* 글자 줄바꿈 방지 */
+    }
+
+    .story_left figure {
+        height: 130px; /* 작은 화면에서 이미지 높이 축소 */
+    }
+
+    .map_text h2 {
+        font-size: 20px; /* 지도 제목 글자 크기 축소 */
+    }
+
+    .picks_list {
+        grid-template-columns: repeat(2, 1fr); /* 음료 목록을 2열로 변경 */
+    }
+
+    .footer_menu,
+    .footer_contact {
+        width: 100%; /* 푸터 메뉴를 한 줄에 하나씩 배치 */
+    }
+}
+
+
+/* =========================
+   18. RESPONSIVE : SUB MENUS OPEN (760px)
+   760px 이하 서브 메뉴 세로 표시
+========================= */
+
+@media (max-width: 760px) {
+
+    .nav {
+        position: relative; /* 메뉴 아래 선의 위치 기준 */
+    }
+
+    .gnb {
+        display: flex; /* 메인 메뉴 가로 배치 */
+        flex-wrap: nowrap; /* 메뉴 줄바꿈 방지 */
+        justify-content: center; /* 메뉴 중앙 정렬 */
+        align-items: flex-start; /* 메뉴 위쪽 기준 정렬 */
+        gap: 35px; /* 메뉴 사이 간격 */
+        width: 100%; /* 전체 너비 */
+    }
+
+    .gnb > li {
+        flex: 0 1 auto; /* 기본 크기를 유지하면서 필요하면 축소 */
+        min-width: 0; /* 최소 너비 제한 해제 */
+        text-align: center; /* 메뉴 글자 중앙 정렬 */
+    }
+
+    .gnb > li > a {
+        padding: 8px 0; /* 메뉴 위아래 여백 */
+        white-space: nowrap; /* 메뉴 글자 줄바꿈 방지 */
+        text-align: center; /* 글자 중앙 정렬 */
+    }
+
+    .nav::after {
+        content: ""; /* 가상 요소로 선 생성 */
+        position: absolute; /* 메뉴 영역을 기준으로 위치 지정 */
+        top: 34px; /* 위쪽에서 34px 위치 */
+        bottom: auto; /* 기존 아래쪽 위치 설정 해제 */
+        left: 0; /* 왼쪽 끝에 배치 */
+        width: 100%; /* 메뉴 전체 너비 */
+        height: 1px; /* 선 두께 */
+        background-color: var(--main-color); /* 선 색상 */
+        opacity: 0.5; /* 선 투명도 */
+        pointer-events: none; /* 선이 클릭을 방해하지 않도록 설정 */
+    }
+
+    .lnb {
+        display: flex; /* 서브 메뉴 표시 */
+        position: static; /* 일반적인 문서 흐름에 배치 */
+        transform: none; /* PC 중앙 이동 효과 제거 */
+        width: 100%; /* 부모 너비 사용 */
+        padding: 12px 0 5px; /* 위 12px, 좌우 0, 아래 5px 여백 */
+        flex-direction: column; /* 서브 메뉴 세로 배치 */
+        align-items: center; /* 서브 메뉴 중앙 정렬 */
+        gap: 0; /* 서브 메뉴 사이 추가 간격 제거 */
+        text-align: center; /* 글자 중앙 정렬 */
+    }
+
+    .lnb li a {
+        padding: 5px 0; /* 서브 메뉴 위아래 여백 */
+        white-space: nowrap; /* 서브 메뉴 글자 줄바꿈 방지 */
+        text-align: center; /* 글자 중앙 정렬 */
+    }
+}
